@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2b3a55">
+<title>我的 App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Klee+One:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: personal, warm, tidy — a home screen you made yourself.
+   IDEA: a phone's app drawer laid out like a wooden shelf of labelled jars.
+   PICTURE: the grid of big app tiles itself, each with its own colour and glyph.
+   COLOUR and TYPE: deep indigo field, paper-white tiles, each app its own accent; Noto Sans TC + Klee One glyphs.
+   LAYOUT: short header, tile grid, a quiet how-to strip, footer. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#14171d);--ink:light-dark(#1d2230,#eceef3);--mute:light-dark(#646b7a,#9ba3b3);
+--card:light-dark(#ffffff,#1d222c);--line:light-dark(#e3ded3,#2c3240);--top:#2b3a55}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","PingFang TC",sans-serif;overflow-x:clip}
+header{background:var(--top);color:#fff;padding:calc(28px + env(safe-area-inset-top)) max(5vw,18px) 64px}
+header .in{max-width:900px;margin:0 auto}
+h1{font-size:clamp(32px,8vw,46px);line-height:1.05;margin:0 0 8px}
+header p{margin:0;opacity:.8;font-size:15px}
+main{max-width:900px;margin:-40px auto 0;padding:0 max(4vw,14px) 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.app{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;color:inherit;text-decoration:none;box-shadow:0 6px 18px rgba(20,25,40,.08);transition:transform .15s}
+.app:hover{transform:translateY(-2px)}
+.app:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.ic{flex:none;width:64px;height:64px;border-radius:16px;background:var(--c);color:#fff;display:grid;place-items:center;font:600 30px/1 "Klee One",serif;box-shadow:inset 0 -4px 0 rgba(0,0,0,.15)}
+.ic.sm{font:700 17px/1 "Noto Sans TC",sans-serif;letter-spacing:.02em}
+.tx b{display:block;font-size:18px;line-height:1.3}
+.tx>span{display:block;color:var(--mute);font-size:14px;margin:2px 0 8px}
+.tx>.url{display:inline-block;margin:0;font-size:13px;color:var(--c);font-weight:500;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);margin-left:6px;vertical-align:2px}
+.how{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;font-size:15px}
+.how h2{font-size:17px;margin:0 0 6px}
+.how ol{margin:0;padding-left:20px}.how li{margin:2px 0}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:10px 0 calc(24px + env(safe-area-inset-bottom))}
+@media(prefers-reduced-motion:reduce){.app{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <h1>我的 App</h1>
+  <p>我做過的小工具都在這裡，點一下就打開。</p>
+</div></header>
+<main>
+  <div class="grid" id="grid"></div>
+  <section class="how">
+    <h2>放到手機主畫面</h2>
+    <ol>
+      <li>用 Safari（iPhone）或 Chrome（Android）打開這一頁或某個 App。</li>
+      <li>iPhone 點「分享」→「加入主畫面」；Android 點右上角「⋮」→「加到主畫面」。</li>
+    </ol>
+  </section>
+</main>
+<footer>moloch7 的 App 清單</footer>
+<script>
+{
+/* 新增 App：在這裡加一行就好 */
+const APPS=[
+ {n:'日文60天',d:'60 天學會假名、基本聽說和常用漢字',u:'https://moloch7.github.io/nihongo60/',g:'あ',c:'#c2412d'},
+ {n:'限動字卡',d:'把一句話做成 IG 限動貼紙或整張限動圖',u:'https://moloch7.github.io/story-zika/',g:'字',c:'#b5793a'},
+ {n:'字幕稿產生器',d:'影片拖進來，自動產出無序號 SRT 字幕稿',u:'https://moloch7.github.io/srt-generator/',g:'SRT',c:'#2f6b8f',sm:1,t:'用電腦 Chrome'},
+ {n:'暖暖抽卡',d:'每日抽卡與問題排陣，溫暖療癒小語',u:'https://claude.ai/artifact/PK6jdzbV3XqXWi4fCfPH5c',g:'卡',c:'#7a8a4a',t:'預覽版・需登入 Claude'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('grid').innerHTML=APPS.map(a=>`<a class="app" href="${esc(a.u)}" style="--c:${esc(a.c)}">
+  <span class="ic${a.sm?' sm':''}" aria-hidden="true">${esc(a.g)}</span>
+  <span class="tx"><b>${esc(a.n)}${a.t?`<span class="tag">${esc(a.t)}</span>`:''}</b><span>${esc(a.d)}</span><span class="url">${esc(a.u.replace(/^https:\/\//,'').replace(/\/$/,''))}</span></span></a>`).join('');
+}
+</script>
+</body>
+</html>
