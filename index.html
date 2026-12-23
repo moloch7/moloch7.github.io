@@ -71,14 +71,14 @@ const APPS=[
  {n:'金舞吉撲滿',d:'溱與 Q 的家庭共同生活基金，粉紅豬幫你看水位、記帳、月底對帳',u:'https://moloch7.github.io/jinwuji-piggybank/',g:'豬',c:'#e0607e',t:'需專屬連結同步帳本'},
  {n:'每天吃健康',d:'要做便當時打開，從冰箱食材抽一份健康便當：白飯＋主菜＋配菜，附做法、手帳和集點章，電鍋蒸也好吃',u:'https://moloch7.github.io/bento/',g:'便',c:'#e86f51'},
  {n:'一卷底片',d:'像底片相機一樣拍照：五台相機配五種底片，一卷 36 張拍了不能看，沖洗後才顯影，可輸出印樣圖發限動',u:'https://moloch7.github.io/film-camera/',g:'片',c:'#3a3a3a'},
- {n:'小本本',d:'隨手記下想法存成可愛小卡；拍書頁能擺正、抓出文字做書摘',u:'https://moloch7.github.io/cardbox/',g:'記',c:'#f4909f'},
+ {n:'小本本',d:'隨手記下想法存成可愛小卡；拍書頁能擺正、抓出文字做書摘',u:'https://q-benben.pages.dev/',g:'記',c:'#f4909f'},
  {n:'動動動',d:'超慢跑節拍器、瘦背肌力間歇、散步打卡，兔子教練陪你動，里程變成小火車環島，收集車站明信片和犒賞券',u:'https://moloch7.github.io/dong3/',g:'動',c:'#1f7d74'},
  {n:'寒霜防線',d:'極地開店經營＋塔防！砍木補貨迎搶購潮、酒館招店員與英雄夥伴，施放旋風斬與熔爐火雨擊退巨狼王',u:'https://moloch7.github.io/frost-defense-empire/',g:'霜',c:'#2563eb'},
  {n:'暖暖抽卡',d:'每日抽卡與問題排陣，溫暖療癒小語',u:'https://claude.ai/artifact/PK6jdzbV3XqXWi4fCfPH5c',g:'卡',c:'#7a8a4a',t:'預覽版・需登入 Claude'}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const short=u=>u.replace(/^https:\/\//,'').replace(/\/$/,'');
-const label=u=>/github\.io/.test(u)?'GitHub':/netlify\.app/.test(u)?'Netlify':'Claude';
+const label=u=>/github\.io/.test(u)?'GitHub':/netlify\.app/.test(u)?'Netlify':/pages\.dev/.test(u)?'Cloudflare':'Claude';
 const lk=u=>`<a class="lk" href="${esc(u)}"><em>${label(u)}</em><span>${esc(short(u))}</span></a>`;
 document.getElementById('grid').innerHTML=APPS.map(a=>`<div class="app" style="--c:${esc(a.c)}">
   <a href="${esc(a.u)}" class="ic${a.sm?' sm':''}" aria-hidden="true" tabindex="-1">${esc(a.g)}</a>
