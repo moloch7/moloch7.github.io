@@ -68,6 +68,7 @@ const APPS=[
  {k:'create',n:'一卷底片',d:'像底片相機一樣拍照：20 台相機配 20 種底片，有閃光燈，一卷 36 張拍了不能看，沖洗後才顯影，可輸出印樣圖發限動',u:'https://one-roll-film.pages.dev/',g:'片',c:'#3a3a3a'},
  {k:'life',n:'小本本',d:'隨手記下想法存成可愛小卡；拍書頁能擺正、抓出文字做書摘',u:'https://q-benben.pages.dev/',g:'記',c:'#f4909f'},
  {k:'life',n:'動動動',d:'超慢跑節拍器、瘦背肌力間歇、散步打卡，兔子教練陪你動，里程變成小火車環島，收集車站明信片和犒賞券',u:'https://dong-dong-dong.pages.dev/',g:'動',c:'#1f7d74'},
+ {k:'learn',n:'Q 的耳邊書房',d:'用聽的讀書：一個主題、一組節目，加上每集聊到的研究圖卡和 1 分鐘摘要。第一個主題是《深井效應》10 集',u:'https://q-deep-listen.pages.dev/',g:'聽',c:'#0c5563'},
  {k:'calm',n:'浮光',d:'像浮在水面一樣放空：煩惱寫下來沉進深海、跟著水母深呼吸、撈一張會動的小卡，睡前還能聽海浪',u:'https://deep-sea-calm.pages.dev/',g:'光',c:'#1f86a8'},
  {k:'try',n:'寒霜防線',d:'極地開店經營＋塔防！砍木補貨迎搶購潮、酒館招店員與英雄夥伴，施放旋風斬與熔爐火雨擊退巨狼王',u:'https://moloch7.github.io/frost-defense-empire/',g:'霜',c:'#2563eb'},
  {k:'try',n:'暖暖抽卡',d:'每日抽卡與問題排陣，溫暖療癒小語',u:'https://claude.ai/artifact/PK6jdzbV3XqXWi4fCfPH5c',g:'卡',c:'#7a8a4a',t:'預覽版・需登入 Claude'}
@@ -83,7 +84,7 @@ const CATS=[
  {k:'calm',n:'🌊 療癒放鬆',d:''},
  {k:'try',n:'🌱 牛刀小試',d:'試做、暫停或還在發展的小作品'}
 ];
-const ORDER=['限動字卡','一卷底片','Q Cut','每天吃健康','金舞吉撲滿','動動動','小本本','60天日文特訓','浮光','字幕稿產生器','溱織 Reels 快剪機','寒霜防線','暖暖抽卡'];
+const ORDER=['限動字卡','一卷底片','Q Cut','每天吃健康','金舞吉撲滿','動動動','小本本','60天日文特訓','Q 的耳邊書房','浮光','字幕稿產生器','溱織 Reels 快剪機','寒霜防線','暖暖抽卡'];
 const card=a=>`<div class="app" style="--c:${esc(a.c)}">
   <a href="${esc(a.u)}" class="ic${a.sm?' sm':''}" aria-hidden="true" tabindex="-1">${esc(a.g)}</a>
   <div class="tx"><a href="${esc(a.u)}"><b>${esc(a.n)}${a.t?`<span class="tag">${esc(a.t)}</span>`:''}</b></a><span>${esc(a.d)}</span>
